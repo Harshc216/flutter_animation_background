@@ -1,0 +1,6 @@
+enum BackgroundType {
+  gradient,
+  particles,
+  waves,
+  shapeMorph,
+}
