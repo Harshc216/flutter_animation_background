@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AnimatedButton extends StatefulWidget {
   final String text;
+  final IconData? icon;
   final VoidCallback? onPressed;
   final Color backgroundColor;
   final Color foregroundColor;
@@ -11,6 +12,7 @@ class AnimatedButton extends StatefulWidget {
   const AnimatedButton({
     super.key,
     required this.text,
+    this.icon,
     this.onPressed,
     this.backgroundColor = Colors.deepPurple,
     this.foregroundColor = Colors.white,
@@ -21,6 +23,8 @@ class AnimatedButton extends StatefulWidget {
   @override
   State<AnimatedButton> createState() => _AnimatedButtonState();
 }
+
+typedef AnimatedActionButton = AnimatedButton;
 
 class _AnimatedButtonState extends State<AnimatedButton> {
   bool _pressed = false;
@@ -65,16 +69,30 @@ class _AnimatedButtonState extends State<AnimatedButton> {
               ),
             ],
           ),
-          child: Text(
-            widget.text,
-            style: TextStyle(
-              color: widget.foregroundColor,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.icon != null) ...[
+                Icon(
+                  widget.icon,
+                  color: widget.foregroundColor,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+              ],
+              Text(
+                widget.text,
+                style: TextStyle(
+                  color: widget.foregroundColor,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 }
+

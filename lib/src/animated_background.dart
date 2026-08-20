@@ -23,20 +23,21 @@ class AnimatedBackground extends StatelessWidget {
 
   const AnimatedBackground({
     super.key,
-    required this.backgroundType,
-
+    BackgroundType? backgroundType,
+    BackgroundType? type,
     this.gradientColors = const [Colors.blue, Colors.purple, Colors.pink],
-
-    this.particleColor = Colors.white,
+    Color? animationColor,
+    Color? particleColor,
     this.particleCount = 40,
-
-    this.waveColor = Colors.blue,
+    Color? waveColor,
     this.waveAmplitude = 40,
     this.waveFrequency = 1.5,
-
-    this.shapeColor = Colors.purple,
+    Color? shapeColor,
     this.shapeSize = 220,
-  });
+  })  : backgroundType = backgroundType ?? type ?? BackgroundType.gradient,
+        particleColor = particleColor ?? animationColor ?? Colors.white,
+        waveColor = waveColor ?? animationColor ?? Colors.blue,
+        shapeColor = shapeColor ?? animationColor ?? Colors.purple;
 
   @override
   Widget build(BuildContext context) {
@@ -62,3 +63,6 @@ class AnimatedBackground extends StatelessWidget {
     }
   }
 }
+
+typedef AnimationBackground = AnimatedBackground;
+
