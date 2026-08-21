@@ -10,9 +10,7 @@ class AnimationBackgroundHomePage extends StatelessWidget {
       MaterialPageRoute(
         builder: (_) => const _AnimationDemoPage(
           title: 'Gradient Animation',
-          child: AnimatedBackground(
-            backgroundType: BackgroundType.gradient,
-          ),
+          child: AnimatedBackground(backgroundType: BackgroundType.gradient),
         ),
       ),
     );
@@ -77,10 +75,7 @@ class AnimationBackgroundHomePage extends StatelessWidget {
               children: [
                 const Text(
                   'Button Animation',
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 30),
                 AnimatedButton(
@@ -88,9 +83,7 @@ class AnimationBackgroundHomePage extends StatelessWidget {
                   icon: Icons.touch_app,
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Button pressed'),
-                      ),
+                      const SnackBar(content: Text('Button pressed')),
                     );
                   },
                 ),
@@ -109,21 +102,15 @@ class AnimationBackgroundHomePage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const SizedBox(height: 25,),
+          const SizedBox(height: 25),
           const Text(
             'Animation Background',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
             'Beautiful animated backgrounds and interactive widgets with live card previews.',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey.shade600,
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
           ),
           const SizedBox(height: 25),
 
@@ -212,9 +199,7 @@ class _AnimationCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       elevation: 2,
       margin: const EdgeInsets.only(bottom: 15),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
         child: Column(
@@ -229,14 +214,16 @@ class _AnimationCard extends StatelessWidget {
                   Positioned.fill(
                     child: Container(
                       color: previewBackgroundColor ?? Colors.grey.shade100,
-                      child: previewWidget ??
+                      child:
+                          previewWidget ??
                           (backgroundType != null
                               ? AnimatedBackground(
                                   backgroundType: backgroundType!,
                                   particleColor: animationColor ?? Colors.white,
                                   waveColor: animationColor ?? Colors.blue,
                                   waveAmplitude: 20,
-                                  shapeColor: animationColor ?? Colors.deepPurple,
+                                  shapeColor:
+                                      animationColor ?? Colors.deepPurple,
                                   shapeSize: shapeSize ?? 220,
                                 )
                               : const SizedBox.shrink()),
@@ -285,7 +272,9 @@ class _AnimationCard extends StatelessWidget {
                 vertical: 2,
               ),
               leading: CircleAvatar(
-                backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                backgroundColor: Theme.of(
+                  context,
+                ).primaryColor.withValues(alpha: 0.1),
                 child: Icon(icon, color: Theme.of(context).primaryColor),
               ),
               title: Text(
@@ -296,10 +285,7 @@ class _AnimationCard extends StatelessWidget {
                 ),
               ),
               subtitle: Text(subtitle),
-              trailing: const Icon(
-                Icons.arrow_forward_ios,
-                size: 16,
-              ),
+              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
             ),
           ],
         ),
@@ -308,25 +294,16 @@ class _AnimationCard extends StatelessWidget {
   }
 }
 
-// ------------------------------------------------------------
-// ANIMATION DEMO PAGE
-// ------------------------------------------------------------
-
 class _AnimationDemoPage extends StatelessWidget {
   final String title;
   final Widget child;
 
-  const _AnimationDemoPage({
-    required this.title,
-    required this.child,
-  });
+  const _AnimationDemoPage({required this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-      ),
+      appBar: AppBar(title: Text(title)),
       body: child,
     );
   }

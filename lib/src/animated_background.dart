@@ -5,6 +5,7 @@ import 'animations/gradient_background.dart';
 import 'animations/particle_background.dart';
 import 'animations/wave_background.dart';
 import 'animations/shape_morph_background.dart';
+import 'animations/bubble_background.dart';
 
 class AnimatedBackground extends StatelessWidget {
   final BackgroundType backgroundType;
@@ -22,6 +23,11 @@ class AnimatedBackground extends StatelessWidget {
   final Color shapeColor;
   final double shapeSize;
 
+  final Color bubbleColor;
+  final int bubbleCount;
+  final double minBubbleRadius;
+  final double maxBubbleRadius;
+
   const AnimatedBackground({
     super.key,
     BackgroundType? backgroundType,
@@ -36,10 +42,15 @@ class AnimatedBackground extends StatelessWidget {
     this.waveFrequency = 1.5,
     Color? shapeColor,
     this.shapeSize = 220,
+    Color? bubbleColor,
+    this.bubbleCount = 25,
+    this.minBubbleRadius = 8,
+    this.maxBubbleRadius = 32,
   })  : backgroundType = backgroundType ?? type ?? BackgroundType.gradient,
         particleColor = particleColor ?? animationColor ?? Colors.white,
         waveColor = waveColor ?? animationColor ?? Colors.blue,
-        shapeColor = shapeColor ?? animationColor ?? Colors.purple;
+        shapeColor = shapeColor ?? animationColor ?? Colors.purple,
+        bubbleColor = bubbleColor ?? animationColor ?? Colors.cyan;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +74,15 @@ class AnimatedBackground extends StatelessWidget {
 
       case BackgroundType.shapeMorph:
         return ShapeMorphBackground(color: shapeColor, size: shapeSize);
+
+      case BackgroundType.bubbles:
+        return BubbleBackground(
+          bubbleColor: bubbleColor,
+          bubbleCount: bubbleCount,
+          minRadius: minBubbleRadius,
+          maxRadius: maxBubbleRadius,
+          backgroundColor: backgroundColor ?? const Color(0xFF0F172A),
+        );
     }
   }
 }

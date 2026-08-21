@@ -3,4 +3,5 @@ enum BackgroundType {
   particles,
   waves,
   shapeMorph,
+  bubbles,
 }
