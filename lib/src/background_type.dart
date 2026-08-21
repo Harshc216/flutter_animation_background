@@ -6,4 +6,5 @@ enum BackgroundType {
   bubbles,
   starfield,
   grid,
+  noiseGlow,
 }

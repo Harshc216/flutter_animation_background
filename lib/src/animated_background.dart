@@ -8,6 +8,7 @@ import 'animations/shape_morph_background.dart';
 import 'animations/bubble_background.dart';
 import 'animations/starfield_background.dart';
 import 'animations/grid_background.dart';
+import 'animations/noise_glow_background.dart';
 
 class AnimatedBackground extends StatelessWidget {
   final BackgroundType backgroundType;
@@ -37,6 +38,9 @@ class AnimatedBackground extends StatelessWidget {
   final double gridSize;
   final double gridLineWidth;
 
+  final List<Color>? glowColors;
+  final double noiseIntensity;
+
   const AnimatedBackground({
     super.key,
     BackgroundType? backgroundType,
@@ -60,6 +64,8 @@ class AnimatedBackground extends StatelessWidget {
     Color? gridColor,
     this.gridSize = 40.0,
     this.gridLineWidth = 1.2,
+    this.glowColors,
+    this.noiseIntensity = 0.15,
   })  : backgroundType = backgroundType ?? type ?? BackgroundType.gradient,
         particleColor = particleColor ?? animationColor ?? Colors.white,
         waveColor = waveColor ?? animationColor ?? Colors.blue,
@@ -113,6 +119,19 @@ class AnimatedBackground extends StatelessWidget {
           gridSize: gridSize,
           lineWidth: gridLineWidth,
           backgroundColor: backgroundColor ?? const Color(0xFF090D16),
+        );
+
+      case BackgroundType.noiseGlow:
+        return NoiseGlowBackground(
+          glowColors: glowColors ??
+              const [
+                Color(0xFF6366F1),
+                Color(0xFFEC4899),
+                Color(0xFF06B6D4),
+                Color(0xFF8B5CF6),
+              ],
+          noiseIntensity: noiseIntensity,
+          backgroundColor: backgroundColor ?? const Color(0xFF070913),
         );
     }
   }

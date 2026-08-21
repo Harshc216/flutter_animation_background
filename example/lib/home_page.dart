@@ -93,6 +93,21 @@ class AnimationBackgroundHomePage extends StatelessWidget {
     );
   }
 
+  void _showNoiseGlow(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const _AnimationDemoPage(
+          title: 'Noise Glow Animation',
+          child: AnimatedBackground(
+            backgroundType: BackgroundType.noiseGlow,
+            backgroundColor: Color(0xFF070913),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _showButton(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -201,6 +216,15 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             animationColor: Colors.cyan,
             previewBackgroundColor: const Color(0xFF090D16),
             onTap: () => _showGrid(context),
+          ),
+
+          _AnimationCard(
+            icon: Icons.grain,
+            title: 'Noise Glow Animation',
+            subtitle: 'Cinematic pulsating glowing blobs with grain noise',
+            backgroundType: BackgroundType.noiseGlow,
+            previewBackgroundColor: const Color(0xFF070913),
+            onTap: () => _showNoiseGlow(context),
           ),
 
           _AnimationCard(

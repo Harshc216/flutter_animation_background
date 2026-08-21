@@ -18,6 +18,30 @@ void main() {
     }
   });
 
+  testWidgets('NoiseGlowBackground renders correctly with custom properties',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: NoiseGlowBackground(
+            glowColors: [Colors.red, Colors.blue],
+            noiseIntensity: 0.2,
+            speed: 1.5,
+            glowCount: 3,
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(NoiseGlowBackground), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(NoiseGlowBackground),
+        matching: find.byType(CustomPaint),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('AnimatedButton renders text and triggers callback',
       (WidgetTester tester) async {
     bool pressed = false;
