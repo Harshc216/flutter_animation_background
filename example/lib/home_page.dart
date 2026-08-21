@@ -61,6 +61,22 @@ class AnimationBackgroundHomePage extends StatelessWidget {
     );
   }
 
+  void _showStarfield(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const _AnimationDemoPage(
+          title: 'Starfield Animation',
+          child: AnimatedBackground(
+            backgroundType: BackgroundType.starfield,
+            starColor: Colors.white,
+            backgroundColor: Color(0xFF030712),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _showButton(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -149,6 +165,16 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             animationColor: Colors.deepPurple,
             shapeSize: 80,
             onTap: () => _showShapeMorph(context),
+          ),
+
+          _AnimationCard(
+            icon: Icons.auto_awesome,
+            title: 'Starfield Animation',
+            subtitle: '3D deep space warp speed stars',
+            backgroundType: BackgroundType.starfield,
+            animationColor: Colors.white,
+            previewBackgroundColor: const Color(0xFF030712),
+            onTap: () => _showStarfield(context),
           ),
 
           _AnimationCard(

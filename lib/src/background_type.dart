@@ -4,4 +4,5 @@ enum BackgroundType {
   waves,
   shapeMorph,
   bubbles,
+  starfield,
 }

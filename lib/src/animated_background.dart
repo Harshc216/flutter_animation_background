@@ -6,6 +6,7 @@ import 'animations/particle_background.dart';
 import 'animations/wave_background.dart';
 import 'animations/shape_morph_background.dart';
 import 'animations/bubble_background.dart';
+import 'animations/starfield_background.dart';
 
 class AnimatedBackground extends StatelessWidget {
   final BackgroundType backgroundType;
@@ -28,6 +29,9 @@ class AnimatedBackground extends StatelessWidget {
   final double minBubbleRadius;
   final double maxBubbleRadius;
 
+  final Color starColor;
+  final int starCount;
+
   const AnimatedBackground({
     super.key,
     BackgroundType? backgroundType,
@@ -46,11 +50,14 @@ class AnimatedBackground extends StatelessWidget {
     this.bubbleCount = 25,
     this.minBubbleRadius = 8,
     this.maxBubbleRadius = 32,
+    Color? starColor,
+    this.starCount = 120,
   })  : backgroundType = backgroundType ?? type ?? BackgroundType.gradient,
         particleColor = particleColor ?? animationColor ?? Colors.white,
         waveColor = waveColor ?? animationColor ?? Colors.blue,
         shapeColor = shapeColor ?? animationColor ?? Colors.purple,
-        bubbleColor = bubbleColor ?? animationColor ?? Colors.cyan;
+        bubbleColor = bubbleColor ?? animationColor ?? Colors.cyan,
+        starColor = starColor ?? animationColor ?? Colors.white;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +89,13 @@ class AnimatedBackground extends StatelessWidget {
           minRadius: minBubbleRadius,
           maxRadius: maxBubbleRadius,
           backgroundColor: backgroundColor ?? const Color(0xFF0F172A),
+        );
+
+      case BackgroundType.starfield:
+        return StarfieldBackground(
+          starColor: starColor,
+          starCount: starCount,
+          backgroundColor: backgroundColor ?? const Color(0xFF030712),
         );
     }
   }
