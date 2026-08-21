@@ -108,6 +108,156 @@ class AnimationBackgroundHomePage extends StatelessWidget {
     );
   }
 
+  void _showPulse(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const _AnimationDemoPage(
+          title: 'Radial Pulse Animation',
+          child: AnimatedBackground(
+            backgroundType: BackgroundType.pulse,
+            pulseColor: Color(0xFF3B82F6),
+            backgroundColor: Color(0xFF0F172A),
+            child: Icon(
+              Icons.radio_button_checked,
+              size: 48,
+              color: Colors.blueAccent,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showAnimatedBorder(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('Animated Border')),
+          backgroundColor: const Color(0xFF0F172A),
+          body: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Rotating Gradient Card
+                  AnimatedBorder(
+                    borderThickness: 4,
+                    borderRadius: BorderRadius.circular(20),
+                    glowRadius: 12,
+                    animationType: BorderAnimationType.rotating,
+                    gradientColors: const [
+                      Colors.cyan,
+                      Colors.purpleAccent,
+                      Colors.pinkAccent,
+                      Colors.cyan,
+                    ],
+                    child: Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E293B),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: const Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.auto_awesome, color: Colors.cyan, size: 36),
+                          SizedBox(height: 12),
+                          Text(
+                            'Rotating Border Glow',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          SizedBox(height: 8),
+                          Text(
+                            'Smooth rotating sweep gradient border with outer aura glow',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.white70, fontSize: 13),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+
+                  // Pulsing Gradient Card
+                  AnimatedBorder(
+                    borderThickness: 3,
+                    borderRadius: BorderRadius.circular(16),
+                    glowRadius: 10,
+                    animationType: BorderAnimationType.pulsing,
+                    gradientColors: const [
+                      Colors.amber,
+                      Colors.deepOrange,
+                    ],
+                    child: Container(
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF1E293B),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.bolt, color: Colors.amber, size: 28),
+                          SizedBox(width: 12),
+                          Text(
+                            'Pulsing Glow Border',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+
+                  // Shimmer Border Button
+                  AnimatedBorder(
+                    borderThickness: 2.5,
+                    borderRadius: BorderRadius.circular(30),
+                    glowRadius: 6,
+                    animationType: BorderAnimationType.shimmer,
+                    gradientColors: const [
+                      Colors.blue,
+                      Colors.emerald,
+                      Colors.blue,
+                    ],
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 32,
+                        vertical: 14,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0F172A),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: const Text(
+                        'Shimmer Border Button',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _showButton(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -225,6 +375,60 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             backgroundType: BackgroundType.noiseGlow,
             previewBackgroundColor: const Color(0xFF070913),
             onTap: () => _showNoiseGlow(context),
+          ),
+
+          _AnimationCard(
+            icon: Icons.radar,
+            title: 'Radial Pulse Animation',
+            subtitle: 'Expanding concentric radial pulse waves',
+            backgroundType: BackgroundType.pulse,
+            previewBackgroundColor: const Color(0xFF0F172A),
+            onTap: () => _showPulse(context),
+          ),
+
+          _AnimationCard(
+            icon: Icons.crop_square_rounded,
+            title: 'Animated Border',
+            subtitle: 'Dynamic rotating gradient & glowing borders for widgets',
+            previewBackgroundColor: const Color(0xFF0F172A),
+            previewWidget: Center(
+              child: AnimatedBorder(
+                borderThickness: 3,
+                borderRadius: BorderRadius.circular(16),
+                glowRadius: 8,
+                gradientColors: const [
+                  Colors.cyan,
+                  Colors.purpleAccent,
+                  Colors.pinkAccent,
+                  Colors.cyan,
+                ],
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1E293B),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.auto_awesome, color: Colors.cyan, size: 20),
+                      SizedBox(width: 8),
+                      Text(
+                        'Animated Border',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            onTap: () => _showAnimatedBorder(context),
           ),
 
           _AnimationCard(

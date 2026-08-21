@@ -9,6 +9,7 @@ import 'animations/bubble_background.dart';
 import 'animations/starfield_background.dart';
 import 'animations/grid_background.dart';
 import 'animations/noise_glow_background.dart';
+import 'animations/pulse_background.dart';
 
 class AnimatedBackground extends StatelessWidget {
   final BackgroundType backgroundType;
@@ -41,6 +42,11 @@ class AnimatedBackground extends StatelessWidget {
   final List<Color>? glowColors;
   final double noiseIntensity;
 
+  final Color pulseColor;
+  final int pulseCount;
+  final double pulseLineWidth;
+  final Widget? child;
+
   const AnimatedBackground({
     super.key,
     BackgroundType? backgroundType,
@@ -66,13 +72,18 @@ class AnimatedBackground extends StatelessWidget {
     this.gridLineWidth = 1.2,
     this.glowColors,
     this.noiseIntensity = 0.15,
+    Color? pulseColor,
+    this.pulseCount = 5,
+    this.pulseLineWidth = 2.5,
+    this.child,
   })  : backgroundType = backgroundType ?? type ?? BackgroundType.gradient,
         particleColor = particleColor ?? animationColor ?? Colors.white,
         waveColor = waveColor ?? animationColor ?? Colors.blue,
         shapeColor = shapeColor ?? animationColor ?? Colors.purple,
         bubbleColor = bubbleColor ?? animationColor ?? Colors.cyan,
         starColor = starColor ?? animationColor ?? Colors.white,
-        gridColor = gridColor ?? animationColor ?? Colors.cyan;
+        gridColor = gridColor ?? animationColor ?? Colors.cyan,
+        pulseColor = pulseColor ?? animationColor ?? const Color(0xFF3B82F6);
 
   @override
   Widget build(BuildContext context) {
@@ -132,6 +143,15 @@ class AnimatedBackground extends StatelessWidget {
               ],
           noiseIntensity: noiseIntensity,
           backgroundColor: backgroundColor ?? const Color(0xFF070913),
+        );
+
+      case BackgroundType.pulse:
+        return PulseBackground(
+          pulseColor: pulseColor,
+          pulseCount: pulseCount,
+          lineWidth: pulseLineWidth,
+          backgroundColor: backgroundColor ?? const Color(0xFF0F172A),
+          child: child,
         );
     }
   }

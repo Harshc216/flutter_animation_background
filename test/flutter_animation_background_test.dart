@@ -42,6 +42,55 @@ void main() {
     );
   });
 
+  testWidgets('PulseBackground renders correctly with custom properties and child',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: PulseBackground(
+            pulseColor: Colors.blue,
+            pulseCount: 4,
+            child: Icon(Icons.star),
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(PulseBackground), findsOneWidget);
+    expect(find.byIcon(Icons.star), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(PulseBackground),
+        matching: find.byType(CustomPaint),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('AnimatedBorder renders child and CustomPaint correctly',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: AnimatedBorder(
+            borderThickness: 4,
+            glowRadius: 10,
+            gradientColors: [Colors.cyan, Colors.purple],
+            child: Text('Border Content'),
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(AnimatedBorder), findsOneWidget);
+    expect(find.text('Border Content'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AnimatedBorder),
+        matching: find.byType(CustomPaint),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('AnimatedButton renders text and triggers callback',
       (WidgetTester tester) async {
     bool pressed = false;

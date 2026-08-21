@@ -7,4 +7,5 @@ enum BackgroundType {
   starfield,
   grid,
   noiseGlow,
+  pulse,
 }
