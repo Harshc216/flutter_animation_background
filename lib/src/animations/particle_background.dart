@@ -7,6 +7,7 @@ class ParticleBackground extends StatefulWidget {
   final Color particleColor;
   final double particleSize;
   final double speed;
+  final Color? backgroundColor;
 
   const ParticleBackground({
     super.key,
@@ -14,6 +15,7 @@ class ParticleBackground extends StatefulWidget {
     this.particleColor = Colors.white,
     this.particleSize = 2,
     this.speed = 0.5,
+    this.backgroundColor = Colors.black,
   });
 
   @override
@@ -55,18 +57,21 @@ class _ParticleBackgroundState extends State<ParticleBackground>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return CustomPaint(
-          painter: _ParticlePainter(
-            particles: _particles,
-            color: widget.particleColor,
-            time: _controller.value,
-          ),
-          size: Size.infinite,
-        );
-      },
+    return Container(
+      color: widget.backgroundColor,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          return CustomPaint(
+            painter: _ParticlePainter(
+              particles: _particles,
+              color: widget.particleColor,
+              time: _controller.value,
+            ),
+            size: Size.infinite,
+          );
+        },
+      ),
     );
   }
 }

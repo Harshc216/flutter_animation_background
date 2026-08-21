@@ -106,13 +106,10 @@ class AnimationBackgroundHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Animation Background'),
-        centerTitle: true,
-      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          const SizedBox(height: 25,),
           const Text(
             'Animation Background',
             style: TextStyle(
@@ -120,23 +117,21 @@ class AnimationBackgroundHomePage extends StatelessWidget {
               fontWeight: FontWeight.bold,
             ),
           ),
-
           const SizedBox(height: 8),
-
           Text(
-            'Beautiful animated backgrounds and interactive widgets.',
+            'Beautiful animated backgrounds and interactive widgets with live card previews.',
             style: TextStyle(
               fontSize: 16,
               color: Colors.grey.shade600,
             ),
           ),
-
           const SizedBox(height: 25),
 
           _AnimationCard(
             icon: Icons.gradient,
             title: 'Gradient Animation',
             subtitle: 'Smooth animated color transitions',
+            backgroundType: BackgroundType.gradient,
             onTap: () => _showGradient(context),
           ),
 
@@ -144,6 +139,9 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             icon: Icons.blur_on,
             title: 'Particle Animation',
             subtitle: 'Floating animated particles',
+            backgroundType: BackgroundType.particles,
+            animationColor: Colors.white,
+            previewBackgroundColor: Colors.black87,
             onTap: () => _showParticles(context),
           ),
 
@@ -151,6 +149,8 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             icon: Icons.waves,
             title: 'Wave Animation',
             subtitle: 'Smooth animated wave effect',
+            backgroundType: BackgroundType.waves,
+            animationColor: Colors.blue,
             onTap: () => _showWaves(context),
           ),
 
@@ -158,6 +158,9 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             icon: Icons.blur_circular,
             title: 'Shape Morphing',
             subtitle: 'Animated morphing shape',
+            backgroundType: BackgroundType.shapeMorph,
+            animationColor: Colors.deepPurple,
+            shapeSize: 80,
             onTap: () => _showShapeMorph(context),
           ),
 
@@ -165,6 +168,13 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             icon: Icons.touch_app,
             title: 'Button Animation',
             subtitle: 'Press and scale animation',
+            previewWidget: Center(
+              child: AnimatedButton(
+                text: 'Try Pressing',
+                icon: Icons.touch_app,
+                onPressed: () {},
+              ),
+            ),
             onTap: () => _showButton(context),
           ),
         ],
@@ -173,47 +183,126 @@ class AnimationBackgroundHomePage extends StatelessWidget {
   }
 }
 
-// ------------------------------------------------------------
-// ANIMATION CARD
-// ------------------------------------------------------------
-
 class _AnimationCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  final BackgroundType? backgroundType;
+  final Widget? previewWidget;
+  final Color? animationColor;
+  final Color? previewBackgroundColor;
+  final double? shapeSize;
 
   const _AnimationCard({
     required this.icon,
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.backgroundType,
+    this.previewWidget,
+    this.animationColor,
+    this.previewBackgroundColor,
+    this.shapeSize,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.only(bottom: 14),
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 10,
-        ),
-        leading: CircleAvatar(
-          child: Icon(icon),
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        subtitle: Text(subtitle),
-        trailing: const Icon(
-          Icons.arrow_forward_ios,
-          size: 16,
-        ),
+      clipBehavior: Clip.antiAlias,
+      elevation: 2,
+      margin: const EdgeInsets.only(bottom: 15),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: InkWell(
         onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Live Preview Header Box
+            SizedBox(
+              height: 150,
+              width: double.infinity,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Container(
+                      color: previewBackgroundColor ?? Colors.grey.shade100,
+                      child: previewWidget ??
+                          (backgroundType != null
+                              ? AnimatedBackground(
+                                  backgroundType: backgroundType!,
+                                  particleColor: animationColor ?? Colors.white,
+                                  waveColor: animationColor ?? Colors.blue,
+                                  waveAmplitude: 20,
+                                  shapeColor: animationColor ?? Colors.deepPurple,
+                                  shapeSize: shapeSize ?? 220,
+                                )
+                              : const SizedBox.shrink()),
+                    ),
+                  ),
+                  Positioned(
+                    top: 10,
+                    right: 12,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.play_arrow_rounded,
+                            size: 12,
+                            color: Colors.white,
+                          ),
+                          SizedBox(width: 4),
+                          Text(
+                            'LIVE PREVIEW',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 8,
+                vertical: 2,
+              ),
+              leading: CircleAvatar(
+                backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                child: Icon(icon, color: Theme.of(context).primaryColor),
+              ),
+              title: Text(
+                title,
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+              subtitle: Text(subtitle),
+              trailing: const Icon(
+                Icons.arrow_forward_ios,
+                size: 16,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -238,33 +327,7 @@ class _AnimationDemoPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
       ),
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: child,
-          ),
-          Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 24,
-                vertical: 16,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.45),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      body: child,
     );
   }
 }

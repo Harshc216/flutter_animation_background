@@ -13,6 +13,7 @@ class AnimatedBackground extends StatelessWidget {
 
   final Color particleColor;
   final int particleCount;
+  final Color? backgroundColor;
 
   final Color waveColor;
   final double waveAmplitude;
@@ -29,6 +30,7 @@ class AnimatedBackground extends StatelessWidget {
     Color? animationColor,
     Color? particleColor,
     this.particleCount = 40,
+    this.backgroundColor,
     Color? waveColor,
     this.waveAmplitude = 40,
     this.waveFrequency = 1.5,
@@ -49,6 +51,7 @@ class AnimatedBackground extends StatelessWidget {
         return ParticleBackground(
           particleColor: particleColor,
           particleCount: particleCount,
+          backgroundColor: backgroundColor ?? Colors.black,
         );
 
       case BackgroundType.waves:
