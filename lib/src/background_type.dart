@@ -5,4 +5,5 @@ enum BackgroundType {
   shapeMorph,
   bubbles,
   starfield,
+  grid,
 }

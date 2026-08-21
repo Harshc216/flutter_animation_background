@@ -77,6 +77,22 @@ class AnimationBackgroundHomePage extends StatelessWidget {
     );
   }
 
+  void _showGrid(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const _AnimationDemoPage(
+          title: 'Grid Animation',
+          child: AnimatedBackground(
+            backgroundType: BackgroundType.grid,
+            gridColor: Colors.cyan,
+            backgroundColor: Color(0xFF090D16),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _showButton(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -175,6 +191,16 @@ class AnimationBackgroundHomePage extends StatelessWidget {
             animationColor: Colors.white,
             previewBackgroundColor: const Color(0xFF030712),
             onTap: () => _showStarfield(context),
+          ),
+
+          _AnimationCard(
+            icon: Icons.grid_4x4,
+            title: 'Grid Animation',
+            subtitle: 'Futuristic animated scrolling grid',
+            backgroundType: BackgroundType.grid,
+            animationColor: Colors.cyan,
+            previewBackgroundColor: const Color(0xFF090D16),
+            onTap: () => _showGrid(context),
           ),
 
           _AnimationCard(

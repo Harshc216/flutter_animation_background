@@ -7,6 +7,7 @@ import 'animations/wave_background.dart';
 import 'animations/shape_morph_background.dart';
 import 'animations/bubble_background.dart';
 import 'animations/starfield_background.dart';
+import 'animations/grid_background.dart';
 
 class AnimatedBackground extends StatelessWidget {
   final BackgroundType backgroundType;
@@ -32,6 +33,10 @@ class AnimatedBackground extends StatelessWidget {
   final Color starColor;
   final int starCount;
 
+  final Color gridColor;
+  final double gridSize;
+  final double gridLineWidth;
+
   const AnimatedBackground({
     super.key,
     BackgroundType? backgroundType,
@@ -52,12 +57,16 @@ class AnimatedBackground extends StatelessWidget {
     this.maxBubbleRadius = 32,
     Color? starColor,
     this.starCount = 120,
+    Color? gridColor,
+    this.gridSize = 40.0,
+    this.gridLineWidth = 1.2,
   })  : backgroundType = backgroundType ?? type ?? BackgroundType.gradient,
         particleColor = particleColor ?? animationColor ?? Colors.white,
         waveColor = waveColor ?? animationColor ?? Colors.blue,
         shapeColor = shapeColor ?? animationColor ?? Colors.purple,
         bubbleColor = bubbleColor ?? animationColor ?? Colors.cyan,
-        starColor = starColor ?? animationColor ?? Colors.white;
+        starColor = starColor ?? animationColor ?? Colors.white,
+        gridColor = gridColor ?? animationColor ?? Colors.cyan;
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +105,14 @@ class AnimatedBackground extends StatelessWidget {
           starColor: starColor,
           starCount: starCount,
           backgroundColor: backgroundColor ?? const Color(0xFF030712),
+        );
+
+      case BackgroundType.grid:
+        return GridBackground(
+          gridColor: gridColor,
+          gridSize: gridSize,
+          lineWidth: gridLineWidth,
+          backgroundColor: backgroundColor ?? const Color(0xFF090D16),
         );
     }
   }
