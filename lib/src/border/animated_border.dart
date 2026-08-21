@@ -155,7 +155,6 @@ class _AnimatedBorderPainter extends CustomPainter {
 
     Shader shader;
     double currentGlow = glowRadius;
-    double currentOpacity = 1.0;
 
     switch (animationType) {
       case BorderAnimationType.rotating:
@@ -171,10 +170,12 @@ class _AnimatedBorderPainter extends CustomPainter {
 
       case BorderAnimationType.pulsing:
         final pulseWave = (sin(progress * 2 * pi) + 1.0) / 2.0;
-        currentOpacity = 0.45 + 0.55 * pulseWave;
+        final currentOpacity = 0.45 + 0.55 * pulseWave;
         currentGlow = glowRadius * (0.5 + 0.8 * pulseWave);
         shader = LinearGradient(
-          colors: colors,
+          colors: colors
+              .map((c) => c.withValues(alpha: c.a * currentOpacity))
+              .toList(),
         ).createShader(rect);
         break;
 

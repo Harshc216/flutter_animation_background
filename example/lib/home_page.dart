@@ -228,7 +228,7 @@ class AnimationBackgroundHomePage extends StatelessWidget {
                     animationType: BorderAnimationType.shimmer,
                     gradientColors: const [
                       Colors.blue,
-                      Colors.emerald,
+                      Color(0xFF10B981),
                       Colors.blue,
                     ],
                     child: Container(
